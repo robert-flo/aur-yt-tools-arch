@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Instalar dependencias de build
+        run: |
+          pacman -Sy --noconfirm --needed base-devel git curl libarchive bash sudo
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/builder
+      - uses: actions/checkout@v4
+      - name: Construir y verificar paquete
+        run: |
+          chown -R builder:builder "$PWD"
+          su - builder -c "cd '$PWD' && bash tests/test-package-install.sh"
