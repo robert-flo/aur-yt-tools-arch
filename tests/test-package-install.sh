@@ -19,8 +19,8 @@ for dep in bash yt-dlp ffmpeg aria2 deno python python-curl_cffi python-mutagen 
 done
 pass "todas las 9 dependencias duras declaradas"
 
-grep -q 'PREFIX=/usr/local' "$PKGBUILD_PATH" || fail "package() no usa PREFIX=/usr/local"
-pass "package() usa PREFIX=/usr/local"
+grep -q 'PREFIX=/usr' "$PKGBUILD_PATH" || fail "package() no usa PREFIX=/usr"
+pass "package() usa PREFIX=/usr"
 
 [[ -f "$PACKAGE_DIR/.SRCINFO" ]] || fail "falta .SRCINFO"
 pass ".SRCINFO presente"
@@ -42,12 +42,12 @@ if command -v makepkg >/dev/null 2>&1; then
   bsdtar -tvf "${pkgs[0]}" >"$tar_listing"
   bsdtar -xf "${pkgs[0]}" -C "$pkg_root"
   for b in yt-audio yt-audio-playlist yt-video yt-video-playlist yt-x yt-dlp-music-postprocess; do
-    grep -q "usr/local/bin/$b" "$tar_listing" || fail "el paquete no contiene usr/local/bin/$b"
-    test -x "$pkg_root/usr/local/bin/$b" || fail "usr/local/bin/$b no es ejecutable"
+    grep -q "usr/bin/$b" "$tar_listing" || fail "el paquete no contiene usr/bin/$b"
+    test -x "$pkg_root/usr/bin/$b" || fail "usr/bin/$b no es ejecutable"
   done
-  grep -q 'usr/local/lib/yt-tools/yt-common.sh' "$tar_listing" || fail "falta usr/local/lib/yt-tools/yt-common.sh"
+  grep -q 'usr/lib/yt-tools/yt-common.sh' "$tar_listing" || fail "falta usr/lib/yt-tools/yt-common.sh"
   grep -q 'zt/yt-downloads' "$tar_listing" && fail "el paquete no debe crear /zt/yt-downloads"
-  pass "paquete instala los 6 ejecutables en /usr/local/bin/ y yt-common.sh en /usr/local/lib/yt-tools/"
+  pass "paquete instala los 6 ejecutables en /usr/bin/ y yt-common.sh en /usr/lib/yt-tools/"
   diff -u "$PACKAGE_DIR/.SRCINFO" <(cd "$PACKAGE_DIR" && makepkg --printsrcinfo) ||
     fail ".SRCINFO está desincronizado respecto a PKGBUILD"
   pass ".SRCINFO sincronizado con PKGBUILD"
