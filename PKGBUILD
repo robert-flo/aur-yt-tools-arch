@@ -1,10 +1,10 @@
 pkgname=aur-yt-tools
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 _commit='5d0308374233256123f49ef834149a2d10373319'
 pkgdesc='yt-dlp wrapper suite (yt-audio, yt-audio-playlist, yt-video, yt-video-playlist, yt-x, yt-dlp-music-postprocess)'
 arch=('any')
-url='https://github.com/haku-os/aur-yt-tools'
+url='https://github.com/robert-flo/aur-yt-tools'
 license=('MIT')
 options=('!debug')
 depends=('bash' 'yt-dlp' 'ffmpeg' 'aria2' 'deno' 'python' 'python-curl_cffi' 'python-mutagen' 'python-secretstorage')

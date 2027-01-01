@@ -1,8 +1,8 @@
 pkgbase = aur-yt-tools
 	pkgdesc = yt-dlp wrapper suite (yt-audio, yt-audio-playlist, yt-video, yt-video-playlist, yt-x, yt-dlp-music-postprocess)
 	pkgver = 0.1.0
-	pkgrel = 1
-	url = https://github.com/haku-os/aur-yt-tools
+	pkgrel = 2
+	url = https://github.com/robert-flo/aur-yt-tools
 	arch = any
 	license = MIT
 	depends = bash
@@ -15,7 +15,7 @@ pkgbase = aur-yt-tools
 	depends = python-mutagen
 	depends = python-secretstorage
 	options = !debug
-	source = aur-yt-tools-5d0308374233256123f49ef834149a2d10373319.tar.gz::https://github.com/haku-os/aur-yt-tools/archive/5d0308374233256123f49ef834149a2d10373319.tar.gz
+	source = aur-yt-tools-5d0308374233256123f49ef834149a2d10373319.tar.gz::https://github.com/robert-flo/aur-yt-tools/archive/5d0308374233256123f49ef834149a2d10373319.tar.gz
 	sha256sums = e218c52b7369f2f29543ee17d79bd6371a97e38959dda75b2246fe0a3aa666ff
 
 pkgname = aur-yt-tools
